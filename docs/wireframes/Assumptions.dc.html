@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assumptions and UX suggestions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.wf-h1{margin:0;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-h2{margin:0;font-size:22px;line-height:30px;font-weight:800;letter-spacing:-0.01em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:19px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 14px;border-bottom:1px solid #E2E6EE;background:#F8FAFC}
+.t td{padding:12px 14px;border-bottom:1px solid #EEF1F6;vertical-align:top;color:#334155}
+.t tbody tr:last-child td{border-bottom:none}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#FFFBEB;border:1px solid #FCD34D;font-size:12px;font-weight:800;color:#92400E}
+.num-s{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #C7D2FE;background:#EEF0FE;color:#3730A3;white-space:nowrap}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 32px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><span class="tag">Foundations</span><span class="tag tag-warn">For confirmation</span></div>
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">← Overview</a><a class="wf-link" href="Sources.dc.html">Start the flow →</a></div>
+    </div>
+    <h1 class="wf-h1">Assumptions and UX suggestions</h1>
+    <p class="wf-p">The brief leaves 9 decisions open. Each has a default here so design and the prototype can move. In the prototype, every one is marked "Assumption" where it appears and can be changed in Settings.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">Open decisions and the defaults used</h2>
+    <div style="overflow-x: auto">
+      <table class="t" style="min-width: 900px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 5%">#</th>
+            <th scope="col" style="width: 27%">Open decision (from the brief)</th>
+            <th scope="col" style="width: 46%">Default for now</th>
+            <th scope="col" style="width: 22%">Where you'll see it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="num">1</span></td><td>Who can author, submit, approve and publish each request type?</td><td>The steward authors and submits. The Data Owner approves business metadata and golden records. Glossary terms go to their term steward. The Data Owner publishes to the Marketplace. All in one editable table in Settings.</td><td>Inbox, stage 5 Review, Settings</td></tr>
+          <tr><td><span class="num">2</span></td><td>Which governance types beyond Data Products are in release 1?</td><td>Any type can be assigned in stage 1. Only Data Product goes through stages 2–6.</td><td>Catalog, Status model</td></tr>
+          <tr><td><span class="num">3</span></td><td>Are the 9 fields, thresholds and completeness formula final?</td><td>Used as proposed: description ≥ 80 characters, DQ rule ≥ 30, at least 1 glossary term, a named person as owner, score = valid ÷ 9 × 100, 100% to submit. All editable as rules.</td><td>Stage 3 Enrich</td></tr>
+          <tr><td><span class="num">4</span></td><td>What matching rules and source priorities exist?</td><td>Matches suggested from name, column overlap and owner. A steward always confirms. No source wins automatically.</td><td>Stage 2 Resolve</td></tr>
+          <tr><td><span class="num">5</span></td><td>Which connectors, registration and write-back APIs exist?</td><td>Simulated: Snowflake, Databricks, Amazon S3, BigQuery and Kafka for discovery; Collibra and Unity Catalog read and write back; Microsoft Purview read only.</td><td>Sources, stage 6 Publish</td></tr>
+          <tr><td><span class="num">6</span></td><td>Predefined workflows only, or a workflow builder?</td><td>Predefined only. The 6 stages map onto the brief's 10-step Data Product Certification. No builder.</td><td>Stage tracker</td></tr>
+          <tr><td><span class="num">7</span></td><td>Which DQ and lineage APIs and fields can the UI use?</td><td>DQ score, rule count, last run and open issues; lineage one step up and down. Some assets show "Not connected" on purpose.</td><td>Workspace tabs, Discover</td></tr>
+          <tr><td><span class="num">8</span></td><td>What controls Marketplace publication and visibility?</td><td>Eligible once an approved version exists and an access policy is set. Publishing is a separate action by the Data Owner.</td><td>Stage 6 Publish</td></tr>
+          <tr><td><span class="num">9</span></td><td>What's the scope of data contracts and asset-level SLAs?</td><td>Out of release 1. A placeholder field only.</td><td>Workspace</td></tr>
+          <tr><td><span class="num">10</span></td><td>Review SLA (proposed in the brief, not confirmed)</td><td>2 working days, shown as a coloured countdown. Overdue requests are flagged, not escalated.</td><td>Inbox, stage 5 Review</td></tr>
+          <tr><td><span class="num">11</span></td><td>Glossary stage: when is it done? (new in round 3)</td><td>At least 1 approved term linked to the asset. Column-to-term mapping shows coverage but isn't required for release 1.</td><td>Stage 4 Glossary</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">UX suggestions (not in the brief)</h2>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px">Kept apart from the requirements, as the brief asks. Each can be dropped without affecting the rest.</p>
+    <div style="overflow-x: auto">
+      <table class="t" style="min-width: 900px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 5%">#</th>
+            <th scope="col" style="width: 29%">Suggestion</th>
+            <th scope="col" style="width: 46%">Why</th>
+            <th scope="col" style="width: 20%">Where</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="num num-s">A</span></td><td><b style="color: #0F172A">One workspace, 6 stages</b> <span class="chip">New in round 2</span></td><td>Governance reads as one process with a clear "where am I" and "what's next", instead of separate screens.</td><td>Steps 4–6, 8, 9</td></tr>
+          <tr><td><span class="num num-s">H</span></td><td><b style="color: #0F172A">Glossary as its own stage, with column mapping</b> <span class="chip">New in round 3</span></td><td>From the manager's reference. Makes linking visible, and covers the brief's technical-to-business mapping step.</td><td>Step 6, Glossary page</td></tr>
+          <tr><td><span class="num num-s">B</span></td><td><b style="color: #0F172A">Pipeline view of Data Products</b> <span class="chip">New in round 2</span></td><td>Groups products by stage, so a steward sees where the backlog is and what's blocking it.</td><td>Step 3</td></tr>
+          <tr><td><span class="num num-s">C</span></td><td><b style="color: #0F172A">Each role lands on its own home</b></td><td>Admins open on Sources, stewards on Data Products, owners on Inbox, business users on Discover.</td><td>Menu</td></tr>
+          <tr><td><span class="num num-s">D</span></td><td><b style="color: #0F172A">Say why a field fails</b></td><td>"18 of 30 characters" tells the steward exactly what to fix, unlike a bare percentage.</td><td>Stage 3 Enrich</td></tr>
+          <tr><td><span class="num num-s">E</span></td><td><b style="color: #0F172A">Source label on every golden value</b></td><td>Reviewers and business users can see whether a value came from a source or was written by the steward.</td><td>Stages 2 and 5</td></tr>
+          <tr><td><span class="num num-s">F</span></td><td><b style="color: #0F172A">Hide unchanged fields in review</b></td><td>Approvers see only what changed, with the rest one click away.</td><td>Stage 5 Review</td></tr>
+          <tr><td><span class="num num-s">G</span></td><td><b style="color: #0F172A">Keyboard picking in Resolve</b></td><td>Keys 1–3 pick a source's value, E edits. Faster through many fields.</td><td>Stage 2 Resolve</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

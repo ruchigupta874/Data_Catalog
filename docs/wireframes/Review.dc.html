@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 8: Workspace, stage 5 Review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-new{background:#0F1B3D;border-color:#0F1B3D;color:#fff}
+.wf-h1{margin:0;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-h2{margin:0;font-size:20px;line-height:28px;font-weight:800;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.pin{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:#DB2777;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:19px;color:#334155}
+.app{display:flex;flex-wrap:wrap;background:#F6F7FB;border:1px solid #CBD2DE;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,27,61,.10)}
+.side{flex:1 1 224px;background:#0F1B3D;color:#C7D0E6;display:flex;flex-direction:column;gap:18px;padding:18px 12px;box-sizing:border-box}
+.main{flex:999 1 720px;min-width:0;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.mark{width:30px;height:30px;border-radius:8px;background:#4F46E5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.wsb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:#1A2850;border:1px solid #2A3A6E;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{padding:0 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9AC0}
+.ni{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#C7D0E6;font-size:13px;font-weight:500;text-decoration:none}
+a.ni:hover{background:#1A2850;color:#fff}
+.ni-on{background:#4F46E5;color:#fff;font-weight:600}
+a.ni-on:hover{background:#4F46E5;color:#fff}
+.nb{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2A3A6E;color:#E2E8F8}
+.ni-on .nb{background:rgba(255,255,255,.24);color:#fff}
+.who{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#1A2850;border:1px solid #2A3A6E}
+.topb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid #E2E6EE}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#5B6478}
+.crumb a{color:#5B6478;text-decoration:none}
+.crumb a:hover{color:#0F172A;text-decoration:underline}
+.crumb b{color:#0F172A;font-weight:600}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #E2E6EE;border-radius:8px;background:#F6F7FB;color:#5B6478;font-size:13px;box-sizing:border-box}
+.search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font:13px Inter,system-ui,sans-serif;color:#0F172A}
+.av{width:32px;height:32px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.body{padding:24px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.h3{margin:0;font-size:17px;line-height:24px;font-weight:700;color:#0F172A}
+.sub{margin:0;font-size:13px;line-height:19px;color:#5B6478}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.small{margin:0;font-size:12px;line-height:17px;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.c-dash{background:#fff;border-style:dashed;border-color:#CBD2DE;color:#5B6478}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:5px;font:700 10px/1 "JetBrains Mono",monospace;border:1px solid #CBD2DE;background:#fff;color:#334155}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:600 13px/1 Inter,system-ui,sans-serif;border:1px solid #CBD2DE;background:#fff;color:#0F172A;text-decoration:none;cursor:pointer;white-space:nowrap}
+a.btn:hover{color:#0F172A;border-color:#94A3B8;background:#F8FAFC}
+.b-ok{background:#047857;border-color:#047857;color:#fff}
+a.b-ok:hover{background:#065F46;border-color:#065F46;color:#fff}
+.b-sm{height:30px;padding:0 10px;font-size:12px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:19px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 12px;border-bottom:1px solid #E2E6EE;background:#F8FAFC;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #EEF1F6;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:none}
+.ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic-brand{background:#E0E7FF;color:#4F46E5}
+.trk{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #E2E6EE;border-radius:12px;overflow:hidden}
+.stg{flex:1 1 160px;display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:#0F172A;border-right:1px solid #EEF1F6;min-width:0}
+a.stg:hover{background:#F8FAFC;color:#0F172A}
+.sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;border:2px solid #CBD2DE;color:#5B6478;background:#fff;box-sizing:border-box}
+.sn-done{background:#047857;border-color:#047857;color:#fff}
+.sn-now{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.stg-now{background:#EEF0FE;box-shadow:inset 0 -3px 0 #4F46E5}
+.st{display:flex;flex-direction:column;gap:1px;min-width:0}
+.st b{font-size:13px}
+.st span{font-size:12px;color:#5B6478}
+.wtabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #E2E6EE}
+.wtab{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;font-size:13px;font-weight:600;color:#5B6478;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+a.wtab:hover{color:#0F172A}
+.wtab-on{color:#4F46E5;border-bottom-color:#4F46E5}
+a.wtab-on:hover{color:#4F46E5}
+.strip{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:12px;border-top:1px solid #EEF1F6}
+.si{display:flex;flex-direction:column;gap:4px}
+.actbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px;background:#fff;border-top:1px solid #E2E6EE;margin-top:auto}
+.chg{background:#FFFBEB}
+.del{text-decoration:line-through;color:#5B6478}
+.add{background:#ECFDF5;color:#065F46;padding:1px 4px;border-radius:4px}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">Flow map</a><span class="tag">Step 8 of 10 · Data Owner</span><span class="tag tag-new">New screen</span></div>
+      <div class="wf-row"><a class="wf-link" href="Inbox.dc.html">← Step 7 · Inbox</a><a class="wf-link" href="PublishSync.dc.html">Step 9 · Publish →</a></div>
+    </div>
+    <h1 class="wf-h1">Asset workspace · stage 5 Review</h1>
+    <p class="wf-p">Arjun Patel opens the request from his Inbox and lands in the same workspace the steward used, now at stage 5. Because this is the first version, each proposed value sits next to what the sources said. Updates compare against the live version instead (bottom).</p>
+  </header>
+
+  <div class="notes">
+    <div class="note"><span class="pin">1</span><span><b>Same workspace, different role.</b> The breadcrumb starts at Inbox because that's where the owner came from.</span></div>
+    <div class="note"><span class="pin">2</span><span><b>Locked while in review.</b> The steward can't edit it but can withdraw it.</span></div>
+    <div class="note"><span class="pin">3</span><span><b>Each value shows its source</b> and what the other sources said, so the steward's choices can be checked.</span></div>
+    <div class="note"><span class="pin">4</span><span><b>Request changes</b> needs a comment and sends it back to the steward. <b>Approve</b> moves the tracker to stage 6, Publish.</span></div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Main navigation">
+      <div class="brand"><div class="mark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg></div><div><div style="color: #fff; font-weight: 700; font-size: 14px">Data Catalog</div><div style="font-size: 11px; color: #8C9AC0">Governance</div></div></div>
+      <button class="wsb">Procurement <span aria-hidden="true">▾</span></button>
+      <nav style="display: flex; flex-direction: column; gap: 14px" aria-label="Sections">
+        <div class="grp"><span class="gl">My work</span>
+          <a class="ni ni-on" href="Inbox.dc.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Inbox<span class="nb">3</span></a>
+        </div>
+        <div class="grp"><span class="gl">Govern</span>
+          <a class="ni" href="Governance.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Data Products<span class="nb">14</span></a>
+          <a class="ni" href="AuditLog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>Audit log</a>
+        </div>
+        <div class="grp"><span class="gl">Explore</span>
+          <a class="ni" href="Discover.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Discover</a>
+          <a class="ni" href="Catalog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Catalog<span class="nb">142</span></a>
+          <a class="ni" href="GlossaryPage.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Glossary</a>
+        </div>
+      </nav>
+      <div class="who">
+        <div style="display: flex; align-items: center; gap: 8px"><div class="av">AP</div><div><div style="color: #fff; font-size: 13px; font-weight: 600">Arjun Patel</div><div style="font-size: 11px; color: #8C9AC0">Viewing as Data Owner</div></div></div>
+        <button class="wsb" style="height: 32px; font-size: 12px">Switch role (prototype) <span aria-hidden="true">▾</span></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topb">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#">My work</a><span aria-hidden="true">›</span><a href="Inbox.dc.html">Inbox</a><span aria-hidden="true">›</span><a href="#" class="mono" style="font-size: 12px">M22_LOAN_TRANSACTION</a><span aria-hidden="true">›</span><b>Review</b><span class="pin" style="margin-left: 4px">1</span></nav>
+        <div style="flex: 1"></div>
+        <label class="search" style="flex: 0 1 300px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search everything" placeholder="Search assets, terms, people"></label>
+      </div>
+
+      <div class="body">
+        <div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px">
+            <div class="ic ic-brand" style="width: 44px; height: 44px; border-radius: 11px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg></div>
+            <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><h2 class="mono" style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 700">M22_LOAN_TRANSACTION</h2><span class="chip c-brand">Data Product</span><span class="chip c-info">Draft v1 · in review</span><span class="chip"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Locked</span><span class="pin">2</span></div>
+              <p class="sub">Loan Repayment Transactions · Table in Snowflake · FINANCE.LOANS</p>
+            </div>
+            <div style="display: flex; gap: 20px; align-items: center">
+              <div class="si"><span class="lbl">Owner</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600"><span class="av" style="width: 22px; height: 22px; font-size: 10px">AP</span>Arjun Patel (you)</span></div>
+              <div class="si"><span class="lbl">Steward</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600"><span class="av" style="width: 22px; height: 22px; font-size: 10px">SC</span>Sarah Chen</span></div>
+            </div>
+          </div>
+          <div class="strip">
+            <div class="si"><span class="lbl">Registration</span><span class="chip c-ok">Registered · SF</span></div>
+            <div class="si"><span class="lbl">Governance type</span><span class="chip c-brand">Data Product</span></div>
+            <div class="si"><span class="lbl">Version</span><span class="chip c-info">Draft v1 in review</span></div>
+            <div class="si"><span class="lbl">Sync</span><span class="chip c-dash">Not requested</span></div>
+            <div class="si"><span class="lbl">Marketplace</span><span class="chip c-dash">Not eligible</span></div>
+          </div>
+        </div>
+
+        <nav class="wtabs" aria-label="Asset sections">
+          <a class="wtab wtab-on" href="#" aria-current="page">Governance workflow</a>
+          <a class="wtab" href="#">Schema <span class="chip" style="height: 18px; font-size: 11px">20</span></a>
+          <a class="wtab" href="#">Data quality</a>
+          <a class="wtab" href="#">Lineage</a>
+          <a class="wtab" href="#">History</a>
+        </nav>
+
+        <nav class="trk" aria-label="Governance stages">
+          <a class="stg" href="Catalog.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>1 · Classify</b><span>Done</span></span></a>
+          <a class="stg" href="Resolve.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>2 · Resolve</b><span>Done · 5 conflicts</span></span></a>
+          <a class="stg" href="AssetDrawer.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>3 · Enrich</b><span>Done · 8 of 8</span></span></a>
+          <a class="stg" href="GlossaryLink.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>4 · Glossary</b><span>Done · 3 terms</span></span></a>
+          <a class="stg stg-now" href="Review.dc.html" aria-current="step"><span class="sn sn-now">5</span><span class="st"><b>5 · Review</b><span>Waiting for you</span></span></a>
+          <a class="stg" href="PublishSync.dc.html" style="border-right: none"><span class="sn">6</span><span class="st"><b>6 · Publish</b><span>Not started</span></span></a>
+        </nav>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 18px" aria-label="Stage 4, Review">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px">
+            <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+              <span class="lbl" style="color: #4F46E5">Stage 5 of 6</span>
+              <h3 class="h3">Review the first version</h3>
+              <p class="sub">Certification request · nothing approved yet, so values are compared with the sources</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, auto); gap: 6px 24px">
+              <span class="lbl">Requested by</span><span class="lbl">Submitted</span><span class="lbl">SLA</span>
+              <span style="font-size: 13px; font-weight: 600">Sarah Chen</span><span style="font-size: 13px; font-weight: 600">Today, 10:42</span><span class="chip c-info">Due Dec 16 · 2 days</span>
+            </div>
+          </div>
+
+          <div style="padding: 12px 14px; background: #F8FAFC; border: 1px solid #E2E6EE; border-radius: 10px; font-size: 13px; line-height: 20px; color: #334155"><b style="color: #0F172A">Steward's note:</b> Three sources disagreed. I used Collibra's name, wrote a new description, and took the owner from Unity Catalog (Snowflake only had a service account). Classification set to Confidential after checking with Risk.</div>
+
+          <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">Proposed values</span><span class="pin">3</span></div>
+          <div style="overflow-x: auto">
+            <table class="t" style="min-width: 900px">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 16%">Field</th>
+                  <th scope="col" style="width: 40%">Proposed (v1)</th>
+                  <th scope="col" style="width: 17%">Source</th>
+                  <th scope="col" style="width: 27%">Other sources said</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>Business name</b></td><td>Loan Repayment Transactions</td><td><span class="chip c-brand">Collibra</span></td><td><span class="small">Unity: "Loan transactions (M22)" · Snowflake: none</span></td></tr>
+                <tr><td><b>Description</b></td><td>Authoritative dataset capturing every loan repayment event, including principal, interest, fees and channel. Used by Finance and Risk for reconciliation and regulatory reporting.</td><td><span class="chip c-brand">Written by steward</span></td><td><span class="small">3 different descriptions · <a href="#">Show</a></span></td></tr>
+                <tr><td><b>Domain</b></td><td>Finance</td><td><span class="chip c-ok">All agree</span></td><td><span class="small">—</span></td></tr>
+                <tr><td><b>Classification</b></td><td>Confidential</td><td><span class="chip c-brand">Collibra</span></td><td><span class="small">Snowflake, Unity: Internal</span></td></tr>
+                <tr><td><b>Data owner</b></td><td>Arjun Patel</td><td><span class="chip c-brand">Unity Catalog</span></td><td><span class="small">Snowflake: service account (not allowed) · Collibra: a team</span></td></tr>
+                <tr><td><b>Data steward</b></td><td>Sarah Chen</td><td><span class="chip c-ok">All agree</span></td><td><span class="small">—</span></td></tr>
+                <tr><td><b>Refresh frequency</b></td><td>Daily</td><td><span class="chip c-brand">Snowflake</span></td><td><span class="small">Collibra: Hourly</span></td></tr>
+                <tr><td><b>DQ rules</b></td><td>Every record must have a valid loan_id matching the M22 master, repayment_amount above 0, and a transaction_date not in the future. Duplicate transaction_id values are rejected.</td><td><span class="chip c-brand">Written by steward</span></td><td><span class="small">No source holds DQ rules</span></td></tr>
+                <tr><td><b>Glossary terms</b></td><td><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Loan Transaction</span><span class="chip">Principal Amount</span><span class="chip">Repayment</span></div><span class="small">8 of 20 columns mapped to terms</span></td><td><span class="chip c-brand">Linked by steward</span></td><td><span class="small">Collibra: Repayment</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span class="lbl">Comments</span>
+            <div style="display: flex; gap: 10px; align-items: flex-start">
+              <div class="av" aria-hidden="true">SC</div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 19px"><span><b>Sarah Chen</b> <span class="small">on Classification · today 10:40</span></span><span>Confirmed Confidential with Priya Nair (Risk). Unity's tag is out of date.</span></div>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Your comment <span class="small" style="font-weight: 400">Required if you request changes</span>
+              <textarea rows="2" style="font: 13px Inter, system-ui, sans-serif; padding: 8px 10px; border: 1px solid #CBD2DE; border-radius: 8px; resize: vertical" placeholder="Pick a field to comment on, or leave a general note"></textarea>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <div class="actbar">
+        <a class="btn" href="Inbox.dc.html">← Back to Inbox</a>
+        <span class="pin">4</span>
+        <span class="small" style="flex: 1 1 300px; font-size: 13px">Approving makes v1 the governed version. Publishing is the next stage.</span>
+        <button class="btn">Request changes</button>
+        <a class="btn b-ok" href="PublishSync.dc.html">Approve v1</a>
+      </div>
+    </div>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">Same stage, for an update · <span class="mono" style="font-size: 17px">PAYMENTS_FACT</span> v2 → v3</h2>
+    <p class="wf-p" style="font-size: 14px; line-height: 21px">When a live version exists, the review compares against it. Only changed fields show; the rest are one click away.</p>
+    <div style="overflow-x: auto">
+      <table class="t" style="min-width: 860px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 18%">Field</th>
+            <th scope="col" style="width: 41%">Approved v2 (live)</th>
+            <th scope="col" style="width: 41%">Proposed v3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="chg"><b>Description</b></td><td class="chg"><span class="del">Daily card and ACH payments, settled.</span></td><td class="chg"><span class="add">Every settled payment across card, ACH, wire and internal transfer, one row per payment.</span></td></tr>
+          <tr><td class="chg"><b>Refresh frequency</b></td><td class="chg"><span class="del">Daily</span></td><td class="chg"><span class="add">Hourly</span></td></tr>
+          <tr><td class="chg"><b>Glossary terms</b></td><td class="chg"><span class="chip">Transaction Type</span></td><td class="chg"><div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="chip">Transaction Type</span><span class="chip c-ok">+ Payment Type</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <button class="btn b-sm" style="align-self: flex-start">Show 6 unchanged fields</button>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

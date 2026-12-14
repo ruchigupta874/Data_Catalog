@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 4: Workspace, stage 2 Resolve</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-new{background:#0F1B3D;border-color:#0F1B3D;color:#fff}
+.wf-h1{margin:0;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.pin{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:#DB2777;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:19px;color:#334155}
+.app{display:flex;flex-wrap:wrap;background:#F6F7FB;border:1px solid #CBD2DE;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,27,61,.10)}
+.side{flex:1 1 224px;background:#0F1B3D;color:#C7D0E6;display:flex;flex-direction:column;gap:18px;padding:18px 12px;box-sizing:border-box}
+.main{flex:999 1 720px;min-width:0;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.mark{width:30px;height:30px;border-radius:8px;background:#4F46E5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.wsb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:#1A2850;border:1px solid #2A3A6E;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{padding:0 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9AC0}
+.ni{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#C7D0E6;font-size:13px;font-weight:500;text-decoration:none}
+a.ni:hover{background:#1A2850;color:#fff}
+.ni-on{background:#4F46E5;color:#fff;font-weight:600}
+a.ni-on:hover{background:#4F46E5;color:#fff}
+.nb{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2A3A6E;color:#E2E8F8}
+.ni-on .nb{background:rgba(255,255,255,.24);color:#fff}
+.who{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#1A2850;border:1px solid #2A3A6E}
+.topb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid #E2E6EE}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#5B6478}
+.crumb a{color:#5B6478;text-decoration:none}
+.crumb a:hover{color:#0F172A;text-decoration:underline}
+.crumb b{color:#0F172A;font-weight:600}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #E2E6EE;border-radius:8px;background:#F6F7FB;color:#5B6478;font-size:13px;box-sizing:border-box}
+.search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font:13px Inter,system-ui,sans-serif;color:#0F172A}
+.av{width:32px;height:32px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.body{padding:24px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.h3{margin:0;font-size:17px;line-height:24px;font-weight:700;color:#0F172A}
+.sub{margin:0;font-size:13px;line-height:19px;color:#5B6478}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.small{margin:0;font-size:12px;line-height:17px;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-err{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.c-dash{background:#fff;border-style:dashed;border-color:#CBD2DE;color:#5B6478}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:5px;font:700 10px/1 "JetBrains Mono",monospace;border:1px solid #CBD2DE;background:#fff;color:#334155}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:600 13px/1 Inter,system-ui,sans-serif;border:1px solid #CBD2DE;background:#fff;color:#0F172A;text-decoration:none;cursor:pointer;white-space:nowrap}
+a.btn:hover{color:#0F172A;border-color:#94A3B8;background:#F8FAFC}
+.b-pri{background:#4F46E5;border-color:#4F46E5;color:#fff}
+a.b-pri:hover{background:#4338CA;border-color:#4338CA;color:#fff}
+.b-sm{height:30px;padding:0 10px;font-size:12px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:19px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 12px;border-bottom:1px solid #E2E6EE;background:#F8FAFC;white-space:nowrap}
+.t td{padding:12px;border-bottom:1px solid #EEF1F6;border-right:1px solid #F1F3F7;vertical-align:top}
+.t tbody tr:last-child td{border-bottom:none}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid #CBD2DE;background:#fff;font:600 12px/1 Inter,system-ui,sans-serif;color:#334155;cursor:pointer}
+.fchip-on{background:#EEF0FE;border-color:#4F46E5;color:#3730A3}
+.ban{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 16px;border-radius:12px;border:1px solid #E2E6EE;background:#fff}
+.ban-warn{background:#FFFBEB;border-color:#FCD34D}
+.ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic-warn{background:#FEF3C7;color:#B45309}
+.ic-brand{background:#E0E7FF;color:#4F46E5}
+.trk{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #E2E6EE;border-radius:12px;overflow:hidden}
+.stg{flex:1 1 160px;display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:#0F172A;border-right:1px solid #EEF1F6;min-width:0}
+a.stg:hover{background:#F8FAFC;color:#0F172A}
+.sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;border:2px solid #CBD2DE;color:#5B6478;background:#fff;box-sizing:border-box}
+.sn-done{background:#047857;border-color:#047857;color:#fff}
+.sn-now{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.stg-now{background:#EEF0FE;box-shadow:inset 0 -3px 0 #4F46E5}
+.st{display:flex;flex-direction:column;gap:1px;min-width:0}
+.st b{font-size:13px}
+.st span{font-size:12px;color:#5B6478}
+.t-warn{color:#92400E !important;font-weight:600}
+.wtabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #E2E6EE}
+.wtab{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;font-size:13px;font-weight:600;color:#5B6478;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+a.wtab:hover{color:#0F172A}
+.wtab-on{color:#4F46E5;border-bottom-color:#4F46E5}
+a.wtab-on:hover{color:#4F46E5}
+.strip{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:12px;border-top:1px solid #EEF1F6}
+.si{display:flex;flex-direction:column;gap:4px}
+.actbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px;background:#fff;border-top:1px solid #E2E6EE;margin-top:auto}
+.mcard{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid #E2E6EE;border-radius:10px;background:#fff}
+.pick{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.on{background:#EEF0FE;box-shadow:inset 0 0 0 2px #4F46E5}
+.gold{background:#FAFBFF}
+.sstep{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#0F1B3D;color:#fff;font-size:11px;font-weight:700}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">Flow map</a><span class="tag">Step 4 of 10 · Data Steward</span><span class="tag tag-new">New screen</span></div>
+      <div class="wf-row"><a class="wf-link" href="Governance.dc.html">← Step 3 · Data Products</a><a class="wf-link" href="AssetDrawer.dc.html">Step 5 · Enrich →</a></div>
+    </div>
+    <h1 class="wf-h1">Asset workspace · stage 2 Resolve</h1>
+    <p class="wf-p">The steward opened M22_LOAN_TRANSACTION from the pipeline. One workspace holds all 6 stages: the header and the stage tracker stay the same, and only the stage content changes. Here the steward confirms 3 systems describe the same table, then picks a value for each field.</p>
+  </header>
+
+  <div class="notes">
+    <div class="note"><span class="pin">1</span><span><b>Same header on every stage:</b> the asset, its 5-part status, owner and steward.</span></div>
+    <div class="note"><span class="pin">2</span><span><b>Stage tracker, always visible.</b> Green is done, indigo is current, amber needs attention, grey is locked or not started. Any stage can be opened.</span></div>
+    <div class="note"><span class="pin">3</span><span><b>Inside the stage, sub-steps in order:</b> A confirm matches, B choose values. Every chosen value shows its source; AI is labelled.</span></div>
+    <div class="note"><span class="pin">4</span><span><b>Fixed action bar:</b> back to the previous stage, save, continue to the next stage, and the reason when something blocks.</span></div>
+    <div class="note"><span class="pin">5</span><span><b>Work and reference are separate tabs:</b> Governance workflow, then Schema, Data quality, Lineage and History.</span></div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Main navigation">
+      <div class="brand"><div class="mark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg></div><div><div style="color: #fff; font-weight: 700; font-size: 14px">Data Catalog</div><div style="font-size: 11px; color: #8C9AC0">Governance</div></div></div>
+      <button class="wsb">Procurement <span aria-hidden="true">▾</span></button>
+      <nav style="display: flex; flex-direction: column; gap: 14px" aria-label="Sections">
+        <div class="grp"><span class="gl">My work</span>
+          <a class="ni" href="Inbox.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Inbox<span class="nb">2</span></a>
+        </div>
+        <div class="grp"><span class="gl">Govern</span>
+          <a class="ni ni-on" href="Governance.dc.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Data Products<span class="nb">14</span></a>
+          <a class="ni" href="AuditLog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>Audit log</a>
+        </div>
+        <div class="grp"><span class="gl">Explore</span>
+          <a class="ni" href="Discover.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Discover</a>
+          <a class="ni" href="Catalog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Catalog<span class="nb">142</span></a>
+          <a class="ni" href="GlossaryPage.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Glossary</a>
+        </div>
+      </nav>
+      <div class="who">
+        <div style="display: flex; align-items: center; gap: 8px"><div class="av">SC</div><div><div style="color: #fff; font-size: 13px; font-weight: 600">Sarah Chen</div><div style="font-size: 11px; color: #8C9AC0">Viewing as Data Steward</div></div></div>
+        <button class="wsb" style="height: 32px; font-size: 12px">Switch role (prototype) <span aria-hidden="true">▾</span></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topb">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#">Govern</a><span aria-hidden="true">›</span><a href="Governance.dc.html">Data Products</a><span aria-hidden="true">›</span><a href="#" class="mono" style="font-size: 12px">M22_LOAN_TRANSACTION</a><span aria-hidden="true">›</span><b>Resolve</b></nav>
+        <div style="flex: 1"></div>
+        <label class="search" style="flex: 0 1 300px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search everything" placeholder="Search assets, terms, people"></label>
+      </div>
+
+      <div class="body">
+        <div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px">
+            <div class="ic ic-brand" style="width: 44px; height: 44px; border-radius: 11px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg></div>
+            <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><h2 class="mono" style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 700">M22_LOAN_TRANSACTION</h2><span class="chip c-brand">Data Product</span><span class="chip">Draft v1</span><span class="pin">1</span></div>
+              <p class="sub">Business name not set yet · Table in Snowflake · FINANCE.LOANS</p>
+            </div>
+            <div style="display: flex; gap: 20px; align-items: center">
+              <div class="si"><span class="lbl">Owner</span><span style="font-size: 13px; font-weight: 600; color: #5B6478">Not set</span></div>
+              <div class="si"><span class="lbl">Steward</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600"><span class="av" style="width: 22px; height: 22px; font-size: 10px">SC</span>Sarah Chen</span></div>
+            </div>
+          </div>
+          <div class="strip">
+            <div class="si"><span class="lbl">Registration</span><span class="chip c-ok">Registered · SF</span></div>
+            <div class="si"><span class="lbl">Governance type</span><span class="chip c-brand">Data Product</span></div>
+            <div class="si"><span class="lbl">Version</span><span class="chip">Draft v1 · none approved</span></div>
+            <div class="si"><span class="lbl">Sync</span><span class="chip c-dash">Not requested</span></div>
+            <div class="si"><span class="lbl">Marketplace</span><span class="chip c-dash">Not eligible</span></div>
+          </div>
+        </div>
+
+        <nav class="wtabs" aria-label="Asset sections">
+          <a class="wtab wtab-on" href="#" aria-current="page">Governance workflow</a>
+          <a class="wtab" href="#">Schema <span class="chip" style="height: 18px; font-size: 11px">20</span></a>
+          <a class="wtab" href="#">Data quality</a>
+          <a class="wtab" href="#">Lineage</a>
+          <a class="wtab" href="#">History</a>
+          <span style="display: inline-flex; align-items: center; margin-left: 6px"><span class="pin">5</span></span>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">Stages</span><span class="pin">2</span></div>
+        <nav class="trk" aria-label="Governance stages">
+          <a class="stg" href="Catalog.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>1 · Classify</b><span>Done · today</span></span></a>
+          <a class="stg stg-now" href="Resolve.dc.html" aria-current="step"><span class="sn sn-now">2</span><span class="st"><b>2 · Resolve</b><span class="t-warn">1 conflict left</span></span></a>
+          <a class="stg" href="AssetDrawer.dc.html"><span class="sn">3</span><span class="st"><b>3 · Enrich</b><span>22% · not started</span></span></a>
+          <a class="stg" href="GlossaryLink.dc.html"><span class="sn">4</span><span class="st"><b>4 · Glossary</b><span>Not started</span></span></a>
+          <a class="stg" href="Review.dc.html"><span class="sn"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span><span class="st"><b>5 · Review</b><span>Locked until 100%</span></span></a>
+          <a class="stg" href="PublishSync.dc.html" style="border-right: none"><span class="sn">6</span><span class="st"><b>6 · Publish</b><span>Not started</span></span></a>
+        </nav>
+
+        <section class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 20px" aria-label="Stage 2, Resolve sources">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span class="lbl" style="color: #4F46E5">Stage 2 of 6</span>
+            <h3 class="h3">Resolve sources into a golden record</h3>
+            <p class="sub">Confirm the records describe the same asset, then choose a value for each field. Source records are never changed.</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 8px"><span class="sstep">A</span><b style="font-size: 14px">Confirm matches</b><span class="chip c-ok">Done</span><span class="pin">3</span></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px">
+              <div class="mcard" style="background: #F8FAFC">
+                <div style="display: flex; align-items: center; gap: 8px"><span class="src">SF</span><b style="font-size: 13px">Snowflake</b><span class="chip" style="margin-left: auto">Registered asset</span></div>
+                <span class="mono" style="font-size: 11px">FINANCE.LOANS.M22_LOAN_TRANSACTION</span>
+                <span class="small">The technical record; others are matched to it.</span>
+              </div>
+              <div class="mcard" style="border-color: #A7F3D0">
+                <div style="display: flex; align-items: center; gap: 8px"><span class="src">DB</span><b style="font-size: 13px">Unity Catalog</b><span class="chip c-ok" style="margin-left: auto">Confirmed</span></div>
+                <span class="mono" style="font-size: 11px">finance.loans.m22_loan_txn</span>
+                <span class="small">Similar name · 18 of 20 columns · same owner email</span>
+              </div>
+              <div class="mcard" style="border-color: #A7F3D0">
+                <div style="display: flex; align-items: center; gap: 8px"><span class="src">COL</span><b style="font-size: 13px">Collibra</b><span class="chip c-ok" style="margin-left: auto">Confirmed</span></div>
+                <span style="font-size: 12px; font-weight: 600">"Loan Repayment Transactions"</span>
+                <span class="small">Linked by path · 20 of 20 columns</span>
+              </div>
+            </div>
+            <p class="small" style="font-size: 13px">1 candidate rejected: <span class="mono">LOAN_TXN_ARCHIVE</span> (Purview), "monthly snapshot, different grain". <a href="#">Show</a></p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 8px"><span class="sstep">B</span><b style="font-size: 14px">Choose a value for each field</b><span class="chip c-warn">4 of 5 done</span></div>
+
+            <div class="ban ban-warn" role="status">
+              <div class="ic ic-warn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg></div>
+              <span style="flex: 1 1 420px; font-size: 13px; line-height: 19px; color: #78350F"><b>1 conflict left: Classification.</b> You can continue to Enrich now; Submit stays blocked until it's resolved.</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+              <button class="fchip">All fields 7</button>
+              <button class="fchip fchip-on" aria-pressed="true">Conflicts 5</button>
+              <button class="fchip">Unresolved 1</button>
+              <span style="flex: 1"></span>
+              <span class="small">Keys: 1–3 pick a source · E edit</span>
+            </div>
+
+            <div style="overflow-x: auto">
+              <table class="t" style="min-width: 960px">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 14%">Field</th>
+                    <th scope="col" style="width: 19%"><span style="display: inline-flex; gap: 6px; align-items: center"><span class="src">SF</span>Snowflake</span></th>
+                    <th scope="col" style="width: 19%"><span style="display: inline-flex; gap: 6px; align-items: center"><span class="src">DB</span>Unity Catalog</span></th>
+                    <th scope="col" style="width: 19%"><span style="display: inline-flex; gap: 6px; align-items: center"><span class="src">COL</span>Collibra</span></th>
+                    <th scope="col" style="width: 29%">Golden value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Business name</b></td>
+                    <td><span class="small">No value</span></td>
+                    <td><label class="pick"><input type="radio" name="f1"><span>Loan transactions (M22)</span></label></td>
+                    <td class="on"><label class="pick"><input type="radio" name="f1" checked><span>Loan Repayment Transactions</span></label></td>
+                    <td class="gold"><div style="display: flex; flex-direction: column; gap: 6px"><b>Loan Repayment Transactions</b><span class="chip c-brand" style="align-self: flex-start">from Collibra</span></div></td>
+                  </tr>
+                  <tr>
+                    <td><b>Business description</b></td>
+                    <td><label class="pick"><input type="radio" name="f2"><span>"M22 loan txn load" <span class="small">(table comment)</span></span></label></td>
+                    <td><label class="pick"><input type="radio" name="f2"><span>Repayment events from core banking, daily load.</span></label></td>
+                    <td><label class="pick"><input type="radio" name="f2"><span>All loan repayment events incl. principal, interest, fees.</span></label></td>
+                    <td class="gold on">
+                      <div style="display: flex; flex-direction: column; gap: 8px">
+                        <div style="padding: 8px 10px; border: 1px solid #C7D2FE; border-radius: 8px; background: #fff">Authoritative dataset capturing every loan repayment event, including principal, interest, fees and channel. Used by Finance and Risk for reconciliation and regulatory reporting.</div>
+                        <span class="chip c-brand" style="align-self: flex-start">Written by you · based on Collibra</span>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="chip" style="background: #F5F3FF; border-color: #DDD6FE; color: #5B21B6">AI suggestion</span><span class="small">A merged description is ready to review.</span><a href="#" style="font-size: 12px">View</a></div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><b>Classification</b></td>
+                    <td><label class="pick"><input type="radio" name="f3"><span>Internal <span class="small">(tag)</span></span></label></td>
+                    <td><label class="pick"><input type="radio" name="f3"><span>Internal</span></label></td>
+                    <td><label class="pick"><input type="radio" name="f3"><span>Confidential</span></label></td>
+                    <td style="background: #FFFBEB"><div style="display: flex; flex-direction: column; gap: 6px"><span class="chip c-warn" style="align-self: flex-start">Choose a value</span><span class="small">Pick a source or write your own</span></div></td>
+                  </tr>
+                  <tr>
+                    <td><b>Data owner</b></td>
+                    <td><label class="pick"><input type="radio" name="f4" disabled><span><span class="mono" style="font-size: 12px">svc_finance_admin</span><br><span class="small" style="color: #B91C1C">Shared account, can't be owner</span></span></label></td>
+                    <td class="on"><label class="pick"><input type="radio" name="f4" checked><span>Arjun Patel</span></label></td>
+                    <td><label class="pick"><input type="radio" name="f4"><span>Finance Data Office <span class="small">(team)</span></span></label></td>
+                    <td class="gold"><div style="display: flex; flex-direction: column; gap: 6px"><b>Arjun Patel</b><span class="chip c-brand" style="align-self: flex-start">from Unity Catalog</span></div></td>
+                  </tr>
+                  <tr>
+                    <td><b>Refresh frequency</b></td>
+                    <td class="on"><label class="pick"><input type="radio" name="f5" checked><span>Daily <span class="small">(task at 02:00 UTC)</span></span></label></td>
+                    <td><label class="pick"><input type="radio" name="f5"><span>Daily</span></label></td>
+                    <td><label class="pick"><input type="radio" name="f5"><span>Hourly</span></label></td>
+                    <td class="gold"><div style="display: flex; flex-direction: column; gap: 6px"><b>Daily</b><span class="chip c-brand" style="align-self: flex-start">from Snowflake · Unity agrees</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small" style="font-size: 13px">2 fields where all sources agree are hidden (Domain: Finance, Data steward: Sarah Chen). DQ rules are added in stage 3 Enrich, glossary terms in stage 4.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="actbar">
+        <a class="btn" href="Catalog.dc.html">← Back: Classify</a>
+        <span class="pin">4</span>
+        <span class="small" style="flex: 1 1 300px; font-size: 13px">Draft saved 1 min ago · source records stay unchanged</span>
+        <button class="btn">Save draft</button>
+        <a class="btn b-pri" href="AssetDrawer.dc.html">Continue: Enrich →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

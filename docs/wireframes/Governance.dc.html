@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 3: Data Products pipeline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-chg{background:#FDF2F8;border-color:#F9A8D4;color:#9D174D}
+.wf-h1{margin:0;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.pin{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:#DB2777;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:19px;color:#334155}
+.app{display:flex;flex-wrap:wrap;background:#F6F7FB;border:1px solid #CBD2DE;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,27,61,.10)}
+.side{flex:1 1 224px;background:#0F1B3D;color:#C7D0E6;display:flex;flex-direction:column;gap:18px;padding:18px 12px;box-sizing:border-box}
+.main{flex:999 1 720px;min-width:0;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.mark{width:30px;height:30px;border-radius:8px;background:#4F46E5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.wsb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:#1A2850;border:1px solid #2A3A6E;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{padding:0 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9AC0}
+.ni{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#C7D0E6;font-size:13px;font-weight:500;text-decoration:none}
+a.ni:hover{background:#1A2850;color:#fff}
+.ni-on{background:#4F46E5;color:#fff;font-weight:600}
+a.ni-on:hover{background:#4F46E5;color:#fff}
+.nb{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2A3A6E;color:#E2E8F8}
+.ni-on .nb{background:rgba(255,255,255,.24);color:#fff}
+.who{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#1A2850;border:1px solid #2A3A6E}
+.topb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid #E2E6EE}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#5B6478}
+.crumb a{color:#5B6478;text-decoration:none}
+.crumb a:hover{color:#0F172A;text-decoration:underline}
+.crumb b{color:#0F172A;font-weight:600}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #E2E6EE;border-radius:8px;background:#F6F7FB;color:#5B6478;font-size:13px;box-sizing:border-box}
+.search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font:13px Inter,system-ui,sans-serif;color:#0F172A}
+.av{width:32px;height:32px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.body{padding:24px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.h1{margin:0;font-size:22px;line-height:30px;font-weight:700;color:#0F172A}
+.sub{margin:0;font-size:13px;line-height:19px;color:#5B6478}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.small{margin:0;font-size:12px;line-height:17px;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-err{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:5px;font:700 10px/1 "JetBrains Mono",monospace;border:1px solid #CBD2DE;background:#fff;color:#334155}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:600 13px/1 Inter,system-ui,sans-serif;border:1px solid #CBD2DE;background:#fff;color:#0F172A;text-decoration:none;cursor:pointer;white-space:nowrap}
+a.btn:hover{color:#0F172A;border-color:#94A3B8;background:#F8FAFC}
+.b-pri{background:#4F46E5;border-color:#4F46E5;color:#fff}
+a.b-pri:hover{background:#4338CA;border-color:#4338CA;color:#fff}
+.b-sm{height:30px;padding:0 10px;font-size:12px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:18px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 12px;border-bottom:1px solid #E2E6EE;background:#F8FAFC;white-space:nowrap}
+.t td{padding:12px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.bar{height:6px;border-radius:3px;background:#E2E8F0;overflow:hidden;width:60px;flex:none}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #CBD2DE;background:#fff;font:600 12px/1 Inter,system-ui,sans-serif;color:#334155;cursor:pointer}
+.fchip-on{background:#EEF0FE;border-color:#4F46E5;color:#3730A3}
+.sn{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;border:2px solid #CBD2DE;color:#5B6478;background:#fff;box-sizing:border-box}
+.sn-now{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.sn-done{background:#047857;border-color:#047857;color:#fff}
+.pipe{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.pst{flex:1 1 118px;display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid #E2E6EE;border-radius:12px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0;box-sizing:border-box}
+.pst:hover{border-color:#A5B4FC}
+.pst-on{border:2px solid #4F46E5;padding:13px;background:#F8F9FF;box-shadow:0 6px 18px rgba(79,70,229,.14)}
+.psn{font-size:28px;line-height:32px;font-weight:800;color:#0F172A}
+.chev{display:flex;align-items:center;color:#94A3B8;flex:none}
+.t-warn{color:#92400E}.t-err{color:#B91C1C}.t-ok{color:#047857}
+.mini{display:inline-flex;gap:3px}
+.mini i{display:block;width:14px;height:6px;border-radius:3px;background:#E2E8F0}
+.mini i.m-done{background:#059669}
+.mini i.m-now{background:#4F46E5}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">Flow map</a><span class="tag">Step 3 of 10 · Data Steward</span><span class="tag tag-chg">Changed</span></div>
+      <div class="wf-row"><a class="wf-link" href="Catalog.dc.html">← Step 2 · Catalog</a><a class="wf-link" href="Resolve.dc.html">Step 4 · Resolve →</a></div>
+    </div>
+    <h1 class="wf-h1">Data Products: a pipeline by stage</h1>
+    <p class="wf-p">The reference's governance list, reorganised around the 6 stages. The steward sees at a glance how many products sit in each stage and what's blocking them, then opens the right one. M22_LOAN_TRANSACTION is waiting in Resolve.</p>
+  </header>
+
+  <div class="notes">
+    <div class="note"><span class="pin">1</span><span><b>Pipeline by stage.</b> Each card is a stage with its count and what's blocking it, and works as a filter. Resolve is selected here.</span></div>
+    <div class="note"><span class="pin">2</span><span><b>Every row shows its progress</b> through the 6 stages, and one "next step" button that opens the workspace at that stage.</span></div>
+    <div class="note"><span class="pin">3</span><span><b>The reference's two attention banners</b> are folded into the pipeline: same information, sorted by stage. Remind owners and Fix next stay in the toolbar.</span></div>
+    <div class="note"><span class="pin">4</span><span><b>Status stays split</b> into Version, Sync and Marketplace, so a live product with a failed sync is visible.</span></div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Main navigation">
+      <div class="brand"><div class="mark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg></div><div><div style="color: #fff; font-weight: 700; font-size: 14px">Data Catalog</div><div style="font-size: 11px; color: #8C9AC0">Governance</div></div></div>
+      <button class="wsb">Procurement <span aria-hidden="true">▾</span></button>
+      <nav style="display: flex; flex-direction: column; gap: 14px" aria-label="Sections">
+        <div class="grp"><span class="gl">My work</span>
+          <a class="ni" href="Inbox.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Inbox<span class="nb">2</span></a>
+        </div>
+        <div class="grp"><span class="gl">Govern</span>
+          <a class="ni ni-on" href="Governance.dc.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Data Products<span class="nb">14</span></a>
+          <a class="ni" href="AuditLog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>Audit log</a>
+        </div>
+        <div class="grp"><span class="gl">Explore</span>
+          <a class="ni" href="Discover.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Discover</a>
+          <a class="ni" href="Catalog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Catalog<span class="nb">142</span></a>
+          <a class="ni" href="GlossaryPage.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Glossary</a>
+        </div>
+      </nav>
+      <div class="who">
+        <div style="display: flex; align-items: center; gap: 8px"><div class="av">SC</div><div><div style="color: #fff; font-size: 13px; font-weight: 600">Sarah Chen</div><div style="font-size: 11px; color: #8C9AC0">Viewing as Data Steward</div></div></div>
+        <button class="wsb" style="height: 32px; font-size: 12px">Switch role (prototype) <span aria-hidden="true">▾</span></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topb">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#">Govern</a><span aria-hidden="true">›</span><b>Data Products</b></nav>
+        <div style="flex: 1"></div>
+        <label class="search" style="flex: 0 1 320px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search everything" placeholder="Search assets, terms, people"></label>
+      </div>
+
+      <div class="body">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+          <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 2px">
+            <h2 class="h1">Data Products</h2>
+            <p class="sub">14 products in Procurement · governance applies to Data Products only</p>
+          </div>
+          <span class="chip c-brand">Average completeness 72%</span>
+        </div>
+
+        <section aria-label="Pipeline by stage" style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 8px"><span class="lbl">Pipeline by stage</span><span class="pin">1</span><span class="pin">3</span></div>
+          <div class="pipe">
+            <button class="pst"><span style="display: flex; align-items: center; gap: 8px"><span class="sn">1</span><b style="font-size: 13px">Classify</b></span><span class="psn">0</span><span class="small">Done in the Catalog</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst pst-on" aria-pressed="true"><span style="display: flex; align-items: center; gap: 8px"><span class="sn sn-now">2</span><b style="font-size: 13px">Resolve</b></span><span class="psn">4</span><span class="small t-warn" style="font-weight: 600">4 with source conflicts</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst"><span style="display: flex; align-items: center; gap: 8px"><span class="sn">3</span><b style="font-size: 13px">Enrich</b></span><span class="psn">3</span><span class="small t-warn" style="font-weight: 600">3 missing fields</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst"><span style="display: flex; align-items: center; gap: 8px"><span class="sn">4</span><b style="font-size: 13px">Glossary</b></span><span class="psn">1</span><span class="small t-warn" style="font-weight: 600">1 with no terms</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst"><span style="display: flex; align-items: center; gap: 8px"><span class="sn">5</span><b style="font-size: 13px">Review</b></span><span class="psn">3</span><span class="small t-err" style="font-weight: 600">1 overdue</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst"><span style="display: flex; align-items: center; gap: 8px"><span class="sn">6</span><b style="font-size: 13px">Publish</b></span><span class="psn">1</span><span class="small t-err" style="font-weight: 600">1 sync failed</span></button>
+            <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+            <button class="pst" style="background: #F6FEFA"><span style="display: flex; align-items: center; gap: 8px"><span class="sn sn-done">✓</span><b style="font-size: 13px">Live</b></span><span class="psn">2</span><span class="small t-ok" style="font-weight: 600">Up to date</span></button>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <span class="fchip fchip-on">Stage: Resolve <button aria-label="Clear stage filter" style="border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0; font: inherit">×</button></span>
+          <button class="fchip">Assigned to me 3</button>
+          <button class="fchip">Overdue 1</button>
+          <span style="flex: 1"></span>
+          <button class="btn b-sm">Remind owners</button>
+          <a class="btn b-sm" href="AssetDrawer.dc.html">Fix next</a>
+          <label class="search" style="flex: 0 1 260px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search data products" placeholder="Search name or owner"></label>
+        </div>
+
+        <div style="overflow-x: auto">
+          <table class="t" style="min-width: 1060px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 19%">Data product</th>
+                <th scope="col" style="width: 13%"><span style="display: inline-flex; gap: 6px; align-items: center">Progress <span class="pin">2</span></span></th>
+                <th scope="col" style="width: 11%">Completeness</th>
+                <th scope="col" style="width: 13%">Source conflicts</th>
+                <th scope="col" style="width: 13%"><span style="display: inline-flex; gap: 6px; align-items: center">Version <span class="pin">4</span></span></th>
+                <th scope="col" style="width: 11%">Sync · Market</th>
+                <th scope="col" style="width: 9%">Owner</th>
+                <th scope="col" style="width: 11%">Next step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #F8F9FF">
+                <td><div style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 12px; font-weight: 700">M22_LOAN_TRANSACTION</span><span class="small">New · promoted today</span></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 5px"><span class="mini" aria-hidden="true"><i class="m-done"></i><i class="m-now"></i><i></i><i></i><i></i><i></i></span><span class="small">Stage 2 · Resolve</span></div></td>
+                <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 22%; height: 100%; background: #D97706"></span></div><b>22%</b></div><span class="small">7 missing</span></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-warn">3 sources disagree</span><div style="display: flex; gap: 4px"><span class="src">SF</span><span class="src">DB</span><span class="src">COL</span></div></div></td>
+                <td><span class="chip">Draft v1</span></td>
+                <td><span class="small">Sync —<br>Not eligible</span></td>
+                <td><span class="small">Not set</span></td>
+                <td><a class="btn b-sm b-pri" href="Resolve.dc.html">Resolve →</a></td>
+              </tr>
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 12px; font-weight: 700">CUSTOMER_360</span><span class="small">Name not set</span></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 5px"><span class="mini" aria-hidden="true"><i class="m-done"></i><i class="m-now"></i><i></i><i></i><i></i><i></i></span><span class="small">Stage 2 · Resolve</span></div></td>
+                <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 22%; height: 100%; background: #D97706"></span></div><b>22%</b></div><span class="small">7 missing</span></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-warn">2 sources disagree</span><div style="display: flex; gap: 4px"><span class="src">SF</span><span class="src">BQ</span></div></div></td>
+                <td><span class="chip">Draft v1</span></td>
+                <td><span class="small">Sync —<br>Not eligible</span></td>
+                <td>Sarah Chen</td>
+                <td><button class="btn b-sm b-pri">Resolve →</button></td>
+              </tr>
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 12px; font-weight: 700">PAYMENTS_FACT</span><span class="small">Payments Fact · Finance</span></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 5px"><span class="mini" aria-hidden="true"><i class="m-done"></i><i class="m-now"></i><i></i><i></i><i></i><i></i></span><span class="small">Stage 2 · Resolve (v3)</span></div></td>
+                <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 89%; height: 100%; background: #4F46E5"></span></div><b>89%</b></div><span class="small">1 missing</span></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-brand">Golden draft started</span><div style="display: flex; gap: 4px"><span class="src">SF</span><span class="src">DB</span></div></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-ok">Approved v2 live</span><span class="chip">Draft v3</span></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-err">1 of 2 failed</span><span class="chip c-ok">Published v2</span></div></td>
+                <td>Marcus Lee</td>
+                <td><button class="btn b-sm b-pri">Continue →</button></td>
+              </tr>
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 12px; font-weight: 700">SUPPLIER_MASTER</span><span class="small">Supplier Master · Procurement</span></div></td>
+                <td><div style="display: flex; flex-direction: column; gap: 5px"><span class="mini" aria-hidden="true"><i class="m-done"></i><i class="m-now"></i><i></i><i></i><i></i><i></i></span><span class="small">Stage 2 · Resolve</span></div></td>
+                <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 56%; height: 100%; background: #4F46E5"></span></div><b>56%</b></div><span class="small">4 missing</span></td>
+                <td><div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><span class="chip c-warn">2 sources disagree</span><div style="display: flex; gap: 4px"><span class="src">SF</span><span class="src">S3</span></div></div></td>
+                <td><span class="chip">Draft v1</span></td>
+                <td><span class="small">Sync —<br>Not eligible</span></td>
+                <td>You</td>
+                <td><button class="btn b-sm b-pri">Resolve →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Showing 4 of 14 data products in stage 2 · Resolve. Click another stage above to switch.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status model: five separate parts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.wf-h1{margin:0;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-h2{margin:0;font-size:22px;line-height:30px;font-weight:800;letter-spacing:-0.01em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.small{margin:0;font-size:13px;line-height:19px;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-err{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.c-info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.c-dash{background:#fff;border-style:dashed;border-color:#CBD2DE;color:#5B6478}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 5px;border-radius:5px;font:700 10px/1 "JetBrains Mono",monospace;border:1px solid #CBD2DE;background:#fff;color:#334155}
+.dim{display:flex;flex-wrap:wrap;gap:16px 28px;padding:18px 20px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#0F1B3D;color:#fff;font-size:13px;font-weight:800;flex:none}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.arr{color:#94A3B8;display:inline-flex}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:18px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 12px;border-bottom:1px solid #E2E6EE;background:#F8FAFC;white-space:nowrap}
+.t td{padding:12px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.bar{height:6px;border-radius:3px;background:#E2E8F0;overflow:hidden;width:60px;flex:none}
+.strip{display:flex;flex-wrap:wrap;gap:12px 28px;padding:16px 20px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.si{display:flex;flex-direction:column;gap:4px}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 32px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><span class="tag">Foundations</span></div>
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">← Overview</a><a class="wf-link" href="Sources.dc.html">Start the flow →</a></div>
+    </div>
+    <h1 class="wf-h1">Status model: five separate parts</h1>
+    <p class="wf-p">An asset's status is never one label. Each part below changes on its own and is set by a different decision. The 6 governance stages are the steps a person takes; these 5 parts are what the asset's status shows.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">The five parts</h2>
+
+    <div class="dim">
+      <div style="display: flex; gap: 12px; flex: 1 1 300px; min-width: 0">
+        <span class="num">1</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Technical registration</b><p class="small">Set by the existing registration service. Read-only here.</p></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 999 1 600px; min-width: 0">
+        <div class="flow">
+          <span class="chip">Discovered</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-ok">Registered</span>
+          <span style="width: 16px"></span>
+          <span class="chip c-err">Missing at source</span>
+          <span class="small">if a refresh no longer finds it</span>
+        </div>
+        <p class="small"><b style="color: #334155">Shows in:</b> Catalog's Registration column, Sources counts, workspace header.</p>
+      </div>
+    </div>
+
+    <div class="dim">
+      <div style="display: flex; gap: 12px; flex: 1 1 300px; min-width: 0">
+        <span class="num">2</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Governance type</b><p class="small">Set in stage 1 Classify. Separate from the physical type (table, view, file).</p></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 999 1 600px; min-width: 0">
+        <div class="flow">
+          <span class="chip c-warn">Not classified</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-brand">Data Product</span>
+          <span class="small">or</span>
+          <span class="chip">Reporting Asset</span>
+          <span class="chip">Reference Data</span>
+          <span class="chip">Master Data</span>
+          <span class="chip">Analytical Model</span>
+          <span class="chip">Visualization</span>
+        </div>
+        <p class="small"><b style="color: #334155">Shows in:</b> Catalog's Governance type column. Only Data Products go through stages 2–6 in release 1 <span class="chip" style="height: 20px; font-size: 11px">Assumption</span></p>
+      </div>
+    </div>
+
+    <div class="dim">
+      <div style="display: flex; gap: 12px; flex: 1 1 300px; min-width: 0">
+        <span class="num">3</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Version state</b><p class="small">The business metadata's lifecycle. Changes in stages 2 to 5.</p></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 999 1 600px; min-width: 0">
+        <div class="flow">
+          <span class="chip">Draft</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-info">In review</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-ok">Approved</span>
+          <span style="width: 16px"></span>
+          <span class="chip c-info">In review</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-warn">Changes requested</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip">Draft</span>
+        </div>
+        <p class="small"><b style="color: #334155">Rule:</b> Approved v2 stays live while Draft v3 is worked on. Editing an approved record starts a new draft. Content in review is locked.</p>
+        <p class="small"><b style="color: #334155">Shows in:</b> Version column, workspace header, the live-version banner.</p>
+      </div>
+    </div>
+
+    <div class="dim">
+      <div style="display: flex; gap: 12px; flex: 1 1 300px; min-width: 0">
+        <span class="num">4</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Write-back sync, per target</b><p class="small">Set in stage 6. Each catalog reports its own result.</p></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 999 1 600px; min-width: 0">
+        <div class="flow">
+          <span class="chip c-dash">Not requested</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-info">Pending</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-info">Running</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-ok">Succeeded</span>
+          <span class="small">or</span>
+          <span class="chip c-warn">Partial</span>
+          <span class="chip c-err">Failed</span>
+          <span class="small">→ Retry</span>
+        </div>
+        <p class="small"><b style="color: #334155">Shows in:</b> Sync column, workspace header, stage 6 with errors and retry.</p>
+      </div>
+    </div>
+
+    <div class="dim">
+      <div style="display: flex; gap: 12px; flex: 1 1 300px; min-width: 0">
+        <span class="num">5</span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 16px">Marketplace</b><p class="small">Set in stage 6 by the Data Owner, after approval.</p></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 999 1 600px; min-width: 0">
+        <div class="flow">
+          <span class="chip c-dash">Not eligible</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-info">Eligible</span>
+          <span class="arr"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+          <span class="chip c-ok">Published</span>
+          <span class="small">(can be unpublished)</span>
+        </div>
+        <p class="small"><b style="color: #334155">Eligible when:</b> an approved version exists and an access policy is set <span class="chip" style="height: 20px; font-size: 11px">Assumption</span> · <b style="color: #334155">Shows in:</b> Marketplace column; Discover lists only published versions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">Signals, not statuses</h2>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px">These measure an asset and can block an action, but they're never shown as its status.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">Completeness</b><p class="small">Valid fields ÷ 9 × 100, Data Products only. Technical assets show N/A. Under 100% keeps stage 5 Review locked.</p></div>
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">Source conflicts</b><p class="small">None, unresolved (n sources), or resolved into a golden draft. Unresolved conflicts block Submit.</p></div>
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-size: 15px">Data quality</b><p class="small">Score, rules and open issues from the existing DQ service, or "Not connected" when there's no feed.</p></div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <h2 class="wf-h2">How it shows up</h2>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px"><b>In the Data Products table.</b> The reference's single "Governance status" column becomes separate columns.</p>
+    <div style="overflow-x: auto">
+      <table class="t" style="min-width: 1000px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 21%">Data product</th>
+            <th scope="col" style="width: 12%">Gov. type</th>
+            <th scope="col" style="width: 13%">Completeness</th>
+            <th scope="col" style="width: 15%">Conflicts</th>
+            <th scope="col" style="width: 15%">Version</th>
+            <th scope="col" style="width: 12%">Sync</th>
+            <th scope="col" style="width: 12%">Marketplace</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="mono" style="font-size: 12px; font-weight: 700">M22_LOAN_TRANSACTION</span></td>
+            <td><span class="chip c-brand">Data Product</span></td>
+            <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 22%; height: 100%; background: #D97706"></span></div><b>22%</b></div></td>
+            <td><span class="chip c-warn">3 sources disagree</span></td>
+            <td><span class="chip">Draft v1</span></td>
+            <td><span class="chip c-dash">Not requested</span></td>
+            <td><span class="chip c-dash">Not eligible</span></td>
+          </tr>
+          <tr>
+            <td><span class="mono" style="font-size: 12px; font-weight: 700">PAYMENTS_FACT</span></td>
+            <td><span class="chip c-brand">Data Product</span></td>
+            <td><div style="display: flex; align-items: center; gap: 8px"><div class="bar"><span style="display: block; width: 89%; height: 100%; background: #4F46E5"></span></div><b>89%</b></div></td>
+            <td><span class="chip c-brand">Golden draft started</span></td>
+            <td><div style="display: flex; gap: 4px; flex-wrap: wrap"><span class="chip c-ok">Approved v2</span><span class="chip">Draft v3</span></div></td>
+            <td><span class="chip c-err">1 of 2 failed</span></td>
+            <td><span class="chip c-ok">Published v2</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px; margin-top: 8px"><b>In the workspace header.</b> One strip, one cell per part, on every stage.</p>
+    <div class="strip" role="group" aria-label="Status strip for PAYMENTS_FACT">
+      <div class="si"><span class="lbl">Registration</span><span class="chip c-ok">Registered · SF</span></div>
+      <div class="si"><span class="lbl">Governance type</span><span class="chip c-brand">Data Product</span></div>
+      <div class="si"><span class="lbl">Version</span><span style="display: flex; gap: 4px"><span class="chip c-ok">Approved v2 live</span><span class="chip c-info">Draft v3 in review</span></span></div>
+      <div class="si"><span class="lbl">Sync</span><span class="chip c-err">Unity Catalog failed</span></div>
+      <div class="si"><span class="lbl">Marketplace</span><span class="chip c-ok">Published v2</span></div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

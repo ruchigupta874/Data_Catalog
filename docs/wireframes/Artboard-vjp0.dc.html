@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview: round 3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-new{background:#0F1B3D;border-color:#0F1B3D;color:#fff}
+.tag-chg{background:#FDF2F8;border-color:#F9A8D4;color:#9D174D}
+.wf-h1{margin:0;font-size:34px;line-height:42px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-h2{margin:0;font-size:22px;line-height:30px;font-weight:800;letter-spacing:-0.01em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.pin{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:#DB2777;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.small{margin:0;font-size:12px;line-height:17px;color:#5B6478}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-err{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.c-info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.side{background:#0F1B3D;color:#C7D0E6;display:flex;flex-direction:column;gap:18px;padding:18px 12px;box-sizing:border-box;border-radius:14px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.mark{width:30px;height:30px;border-radius:8px;background:#4F46E5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.wsb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:#1A2850;border:1px solid #2A3A6E;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{padding:0 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9AC0}
+.ni{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#C7D0E6;font-size:13px;font-weight:500;text-decoration:none}
+a.ni:hover{background:#1A2850;color:#fff}
+.ni-on{background:#4F46E5;color:#fff;font-weight:600}
+a.ni-on:hover{background:#4F46E5;color:#fff}
+.nb{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2A3A6E;color:#E2E8F8}
+.ni-on .nb{background:rgba(255,255,255,.24);color:#fff}
+.who{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#1A2850;border:1px solid #2A3A6E}
+.av{width:32px;height:32px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:19px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 14px;border-bottom:1px solid #E2E6EE;background:#F8FAFC}
+.t td{padding:11px 14px;border-bottom:1px solid #EEF1F6;vertical-align:top;color:#334155}
+.t tbody tr:last-child td{border-bottom:none}
+.no{color:#94A3B8}
+.home{display:inline-flex;align-items:center;height:20px;padding:0 6px;margin-right:6px;border-radius:4px;background:#4F46E5;color:#fff;font-size:11px;font-weight:700}
+.trk{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #E2E6EE;border-radius:12px;overflow:hidden}
+.stg{flex:1 1 160px;display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:#0F172A;border-right:1px solid #EEF1F6;min-width:0}
+a.stg:hover{background:#F8FAFC;color:#0F172A}
+.sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;border:2px solid #CBD2DE;color:#5B6478;background:#fff;box-sizing:border-box}
+.sn-done{background:#047857;border-color:#047857;color:#fff}
+.sn-now{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.sn-warn{border-color:#D97706;color:#92400E;background:#FFFBEB}
+.stg-now{background:#EEF0FE;box-shadow:inset 0 -3px 0 #4F46E5}
+.st{display:flex;flex-direction:column;gap:1px;min-width:0}
+.st b{font-size:13px}
+.st span{font-size:12px;color:#5B6478}
+.step{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#fff;border:1px solid #E2E6EE;border-radius:12px;text-decoration:none;color:#0F172A;min-height:96px;box-sizing:border-box}
+a.step:hover{border-color:#4F46E5;color:#0F172A;box-shadow:0 4px 14px rgba(79,70,229,.12)}
+.step-new{border-color:#C7D2FE;background:#F8F9FF}
+.sw{width:28px;height:28px;border-radius:8px;flex:none}
+.chg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
+.rn{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:700;background:#0F1B3D;color:#fff;white-space:nowrap}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 36px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><span class="tag">Wireframes · round 3</span><span class="tag">Foundations</span></div>
+      <div class="wf-row"><a class="wf-link" href="Sources.dc.html">Start the flow: Step 1 · Sources →</a></div>
+    </div>
+    <h1 class="wf-h1">Data catalog governance: round 3</h1>
+    <p class="wf-p">The story is unchanged: the Snowflake table <span class="mono" style="font-size: 14px">M22_LOAN_TRANSACTION</span> goes from discovered, to certified Data Product, to visible for business users. Round 3 adds what the manager's latest references showed we were missing, mainly glossary linking and the audit log.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="wf-h2">What changed</h2>
+    <div class="card" style="overflow: hidden">
+      <div class="chg" style="border-bottom: 1px solid #EEF1F6"><span class="rn">Round 3</span><span style="font-size: 14px; line-height: 21px; color: #334155"><b style="color: #0F172A">Glossary is its own stage</b> (stage 4), with term linking and column-to-term mapping. <a href="GlossaryLink.dc.html">Step 6</a></span></div>
+      <div class="chg" style="border-bottom: 1px solid #EEF1F6"><span class="rn">Round 3</span><span style="font-size: 14px; line-height: 21px; color: #334155"><b style="color: #0F172A">Glossary page</b> where terms show their linked assets and can be linked from the term's side. <a href="GlossaryPage.dc.html">Supporting screen</a></span></div>
+      <div class="chg" style="border-bottom: 1px solid #EEF1F6"><span class="rn">Round 3</span><span style="font-size: 14px; line-height: 21px; color: #334155"><b style="color: #0F172A">Audit log</b> across all assets, with before → after and versions. <a href="AuditLog.dc.html">Supporting screen</a></span></div>
+      <div class="chg" style="border-bottom: 1px solid #EEF1F6"><span class="rn">Round 3</span><span style="font-size: 14px; line-height: 21px; color: #334155"><b style="color: #0F172A">Catalog:</b> where each governance type came from, "Not classified" state, type breakdowns, floating bulk bar with per-asset results. <a href="Catalog.dc.html">Step 2</a></span></div>
+      <div class="chg"><span class="rn" style="background: #4F46E5">Round 2</span><span style="font-size: 14px; line-height: 21px; color: #334155"><b style="color: #0F172A">Enterprise colours, one asset workspace with a stage tracker, a Data Products pipeline, and a grouped left menu</b> the same for every role.</span></div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="wf-h2">Governance in 6 stages</h2>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px">Every Data Product has one workspace. Its stage tracker shows where the product is, what's done and what's blocking. Stages are guided, not forced: any stage can be opened, but Submit needs every required field valid.</p>
+    <nav class="trk" aria-label="Stage tracker example">
+      <a class="stg" href="Catalog.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>1 · Classify</b><span>Done</span></span></a>
+      <a class="stg" href="Resolve.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>2 · Resolve</b><span>Done · 5 conflicts</span></span></a>
+      <a class="stg" href="AssetDrawer.dc.html"><span class="sn sn-done">✓</span><span class="st"><b>3 · Enrich</b><span>Done · 8 of 8</span></span></a>
+      <a class="stg stg-now" href="GlossaryLink.dc.html" aria-current="step"><span class="sn sn-now">4</span><span class="st"><b>4 · Glossary</b><span>Current · 3 terms</span></span></a>
+      <a class="stg" href="Review.dc.html"><span class="sn">5</span><span class="st"><b>5 · Review</b><span>Ready to submit</span></span></a>
+      <a class="stg" href="PublishSync.dc.html" style="border-right: none"><span class="sn">6</span><span class="st"><b>6 · Publish</b><span>Not started</span></span></a>
+    </nav>
+    <div class="wf-row" style="gap: 16px; font-size: 12px; color: #5B6478">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span class="sn sn-done" style="width: 18px; height: 18px; font-size: 10px">✓</span>Done</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span class="sn sn-now" style="width: 18px; height: 18px; font-size: 10px">4</span>Current</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span class="sn sn-warn" style="width: 18px; height: 18px; font-size: 10px">!</span>Needs attention</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span class="sn" style="width: 18px; height: 18px; font-size: 10px">6</span>Not started or locked</span>
+    </div>
+    <div style="overflow-x: auto">
+      <table class="t" style="min-width: 900px">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 14%">Stage</th>
+            <th scope="col" style="width: 17%">Who</th>
+            <th scope="col" style="width: 34%">What happens</th>
+            <th scope="col" style="width: 20%">Done when</th>
+            <th scope="col" style="width: 15%">Screen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b style="color: #0F172A">1 · Classify</b></td><td>Steward or Admin</td><td>Promote a technical asset to a governance type.</td><td>Type is Data Product</td><td><a href="Catalog.dc.html">Step 2 · Catalog</a></td></tr>
+          <tr><td><b style="color: #0F172A">2 · Resolve</b></td><td>Data Steward</td><td>Confirm matching records across sources, pick or write each value. Saves a golden-record draft.</td><td>No conflicts left</td><td><a href="Resolve.dc.html">Step 4 · Resolve</a></td></tr>
+          <tr><td><b style="color: #0F172A">3 · Enrich</b></td><td>Data Steward</td><td>Fill in 8 of the 9 required fields; every failing field says why.</td><td>8 of 8 valid</td><td><a href="AssetDrawer.dc.html">Step 5 · Enrich</a></td></tr>
+          <tr style="background: #F8F9FF"><td><b style="color: #0F172A">4 · Glossary</b> <span class="chip c-brand" style="height: 20px; font-size: 11px">New</span></td><td>Data Steward</td><td>Link business terms to the asset and map columns to terms. Propose missing terms. Submit for review.</td><td>At least 1 term linked, then Submit</td><td><a href="GlossaryLink.dc.html">Step 6 · Glossary</a></td></tr>
+          <tr><td><b style="color: #0F172A">5 · Review</b></td><td>Data Owner (set per request type)</td><td>Compare, comment, approve or send back to the steward.</td><td>Approved</td><td><a href="Review.dc.html">Step 8 · Review</a></td></tr>
+          <tr><td><b style="color: #0F172A">6 · Publish</b></td><td>Data Owner</td><td>Write approved values back to catalogs; publish to the Marketplace.</td><td>Synced and published</td><td><a href="PublishSync.dc.html">Step 9 · Publish</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; border-color: #BFDBFE; background: #EFF6FF">
+      <span class="chip c-info">For discussion</span>
+      <span style="font-size: 13px; line-height: 20px; color: #1E3A8A"><b>Stage order differs from the manager's reference.</b> The reference resolves conflicts after enrichment and glossary. Here Resolve comes first, because the brief's main journey is "Match/Resolve → Enrich", and resolving first means the steward never re-types values that a source already had. The reference also stops at approval; stage 6 adds the write-back and Marketplace steps the brief asks for.</span>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="wf-h2">Navigation: one menu, grouped by purpose</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <aside class="side" aria-label="Menu example, as the Data Steward sees it" style="flex: 0 1 240px; min-width: 220px">
+        <div class="brand"><div class="mark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg></div><div><div style="color: #fff; font-weight: 700; font-size: 14px">Data Catalog</div><div style="font-size: 11px; color: #8C9AC0">Governance</div></div></div>
+        <button class="wsb">Procurement <span aria-hidden="true">▾</span></button>
+        <nav style="display: flex; flex-direction: column; gap: 14px" aria-label="Sections">
+          <div class="grp"><span class="gl">My work</span>
+            <a class="ni" href="Inbox.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Inbox<span class="nb">2</span></a>
+          </div>
+          <div class="grp"><span class="gl">Govern</span>
+            <a class="ni ni-on" href="Governance.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Data Products<span class="nb">14</span></a>
+            <a class="ni" href="AuditLog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>Audit log</a>
+          </div>
+          <div class="grp"><span class="gl">Explore</span>
+            <a class="ni" href="Discover.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Discover</a>
+            <a class="ni" href="Catalog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Catalog<span class="nb">142</span></a>
+            <a class="ni" href="GlossaryPage.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Glossary<span class="nb">13</span></a>
+          </div>
+        </nav>
+        <div class="who">
+          <div style="display: flex; align-items: center; gap: 8px"><div class="av">SC</div><div><div style="color: #fff; font-size: 13px; font-weight: 600">Sarah Chen</div><div style="font-size: 11px; color: #8C9AC0">Viewing as Data Steward</div></div></div>
+          <button class="wsb" style="height: 32px; font-size: 12px">Switch role (prototype) <span aria-hidden="true">▾</span></button>
+        </div>
+      </aside>
+
+      <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px">
+          <div class="card" style="padding: 14px 16px; display: flex; gap: 10px"><span class="pin">1</span><span style="font-size: 13px; line-height: 19px; color: #334155"><b style="color: #0F172A">Four groups, fixed order.</b> My work, Govern, Explore, Admin. Items a role can't use are hidden; the order never changes.</span></div>
+          <div class="card" style="padding: 14px 16px; display: flex; gap: 10px"><span class="pin">2</span><span style="font-size: 13px; line-height: 19px; color: #334155"><b style="color: #0F172A">Breadcrumbs on every page,</b> e.g. Govern › Data Products › M22_LOAN_TRANSACTION › Glossary.</span></div>
+          <div class="card" style="padding: 14px 16px; display: flex; gap: 10px"><span class="pin">3</span><span style="font-size: 13px; line-height: 19px; color: #334155"><b style="color: #0F172A">Role switcher at the bottom,</b> prototype only. In production the role comes from permissions.</span></div>
+        </div>
+        <div style="overflow-x: auto">
+          <table class="t" style="min-width: 820px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 20%">Menu item</th>
+                <th scope="col" style="width: 20%">Platform Admin</th>
+                <th scope="col" style="width: 20%">Data Steward</th>
+                <th scope="col" style="width: 20%">Data Owner</th>
+                <th scope="col" style="width: 20%">Business Viewer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="lbl">My work</span><br><b style="color: #0F172A">Inbox</b></td><td>Sync and connection issues</td><td>My drafts, changes requested</td><td><span class="home">Home</span>Approvals</td><td><span class="no">Hidden</span></td></tr>
+              <tr><td><span class="lbl">Govern</span><br><b style="color: #0F172A">Data Products</b></td><td>View</td><td><span class="home">Home</span>Work through stages</td><td>View; assign stewards</td><td><span class="no">Hidden</span></td></tr>
+              <tr><td><span class="lbl">Govern</span><br><b style="color: #0F172A">Audit log</b></td><td>All events</td><td>Assets they steward</td><td>Assets they own</td><td><span class="no">Hidden</span></td></tr>
+              <tr><td><span class="lbl">Explore</span><br><b style="color: #0F172A">Discover</b></td><td>Preview</td><td>Preview</td><td>Preview</td><td><span class="home">Home</span>Search approved data</td></tr>
+              <tr><td><span class="lbl">Explore</span><br><b style="color: #0F172A">Catalog</b></td><td>All technical assets</td><td>View; promote</td><td>View</td><td><span class="no">Hidden</span></td></tr>
+              <tr><td><span class="lbl">Explore</span><br><b style="color: #0F172A">Glossary</b></td><td>View</td><td>Link terms, propose terms</td><td>View</td><td>View definitions</td></tr>
+              <tr><td><span class="lbl">Admin</span><br><b style="color: #0F172A">Sources</b></td><td><span class="home">Home</span>Connections, discovery</td><td><span class="no">Hidden</span></td><td><span class="no">Hidden</span></td><td><span class="no">Hidden</span></td></tr>
+              <tr><td><span class="lbl">Admin</span><br><b style="color: #0F172A">Settings</b></td><td>Roles, approval routes, rules</td><td><span class="no">Hidden</span></td><td><span class="no">Hidden</span></td><td><span class="no">Hidden</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="wf-h2">Flow map</h2>
+    <p class="wf-p" style="font-size: 15px; line-height: 22px">Open any step. In Play, every screen's main button and its Next link go to the following step.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+      <a class="step" href="Sources.dc.html"><span class="lbl">Step 1 · Platform Admin</span><b style="font-size: 15px">Sources: connect and discover</b></a>
+      <a class="step" href="Catalog.dc.html"><span class="lbl">Step 2 · Data Steward</span><b style="font-size: 15px">Catalog: classify and promote</b></a>
+      <a class="step" href="Governance.dc.html"><span class="lbl">Step 3 · Data Steward</span><b style="font-size: 15px">Data Products pipeline</b></a>
+      <a class="step" href="Resolve.dc.html"><span class="lbl">Step 4 · Data Steward</span><b style="font-size: 15px">Workspace › 2 Resolve</b></a>
+      <a class="step" href="AssetDrawer.dc.html"><span class="lbl">Step 5 · Data Steward</span><b style="font-size: 15px">Workspace › 3 Enrich</b></a>
+      <a class="step step-new" href="GlossaryLink.dc.html"><span class="lbl" style="color: #3730A3">Step 6 · Data Steward · new</span><b style="font-size: 15px">Workspace › 4 Glossary and submit</b></a>
+      <a class="step" href="Inbox.dc.html"><span class="lbl">Step 7 · Data Owner</span><b style="font-size: 15px">Inbox: requests and SLA</b></a>
+      <a class="step" href="Review.dc.html"><span class="lbl">Step 8 · Data Owner</span><b style="font-size: 15px">Workspace › 5 Review</b></a>
+      <a class="step" href="PublishSync.dc.html"><span class="lbl">Step 9 · Data Owner</span><b style="font-size: 15px">Workspace › 6 Publish</b></a>
+      <a class="step" href="Discover.dc.html"><span class="lbl">Step 10 · Business Viewer</span><b style="font-size: 15px">Discover the certified asset</b></a>
+    </div>
+    <span class="lbl" style="margin-top: 6px">Supporting screens</span>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+      <a class="step step-new" href="GlossaryPage.dc.html"><span class="lbl" style="color: #3730A3">Data Steward · new</span><b style="font-size: 15px">Glossary: terms and linked assets</b></a>
+      <a class="step step-new" href="AuditLog.dc.html"><span class="lbl" style="color: #3730A3">Data Owner · new</span><b style="font-size: 15px">Audit log: every governance action</b></a>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="wf-h2">Colour key</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><div class="sw" style="background: #0F1B3D"></div><div><b style="font-size: 13px">Navy</b><p class="small">Menu and structure</p></div></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><div class="sw" style="background: #4F46E5"></div><div><b style="font-size: 13px">Indigo</b><p class="small">Brand, actions, current stage</p></div></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="chip c-ok">Approved</span><p class="small">Done, approved, synced</p></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="chip c-warn">Attention</span><p class="small">Conflicts, missing fields</p></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="chip c-err">Failed</span><p class="small">Sync failed, overdue</p></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="chip c-info">In review</span><p class="small">Waiting on someone</p></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="chip">Draft</span><p class="small">Neutral states</p></div>
+      <div class="card" style="padding: 14px; display: flex; align-items: center; gap: 12px"><span class="pin">1</span><p class="small">Pink pins are design notes, not UI</p></div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

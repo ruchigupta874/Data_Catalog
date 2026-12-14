@@ -1,0 +1,60 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-vjp0.dc.html": { "expand": "fill", "h": 2800, "handmade": true, "is_interactive": true, "title": "Overview · round 3: stages, navigation, colour", "w": 1440, "x": 0, "y": 0 },
+    "StatusModel.dc.html": { "expand": "fill", "h": 1650, "title": "Status model · five separate parts", "w": 1440, "x": 1520, "y": 0 },
+    "Assumptions.dc.html": { "expand": "fill", "h": 1760, "title": "Assumptions & UX suggestions", "w": 1440, "x": 3040, "y": 0 },
+    "Sources.dc.html": { "expand": "fill", "h": 1460, "is_interactive": true, "title": "Step 1 · Sources (Platform Admin)", "w": 1440, "x": 0, "y": 3220 },
+    "Catalog.dc.html": { "expand": "fill", "h": 1780, "is_interactive": true, "title": "Step 2 · Catalog: classify & promote (stage 1)", "w": 1440, "x": 1520, "y": 3220 },
+    "Governance.dc.html": { "expand": "fill", "h": 1280, "is_interactive": true, "title": "Step 3 · Data Products pipeline", "w": 1440, "x": 3040, "y": 3220 },
+    "Resolve.dc.html": { "expand": "fill", "h": 2180, "is_interactive": true, "title": "Step 4 · Workspace › stage 2 Resolve", "w": 1440, "x": 4560, "y": 3220 },
+    "AssetDrawer.dc.html": { "expand": "fill", "h": 1900, "is_interactive": true, "title": "Step 5 · Workspace › stage 3 Enrich", "w": 1440, "x": 6080, "y": 3220 },
+    "GlossaryLink.dc.html": { "expand": "fill", "h": 1720, "is_interactive": true, "title": "Step 6 · Workspace › stage 4 Glossary (new)", "w": 1440, "x": 0, "y": 5820 },
+    "Inbox.dc.html": { "expand": "fill", "h": 1300, "is_interactive": true, "title": "Step 7 · Inbox (Data Owner)", "w": 1440, "x": 1520, "y": 5820 },
+    "Review.dc.html": { "expand": "fill", "h": 2280, "is_interactive": true, "title": "Step 8 · Workspace › stage 5 Review", "w": 1440, "x": 3040, "y": 5820 },
+    "PublishSync.dc.html": { "expand": "fill", "h": 1540, "is_interactive": true, "title": "Step 9 · Workspace › stage 6 Publish", "w": 1440, "x": 4560, "y": 5820 },
+    "Discover.dc.html": { "expand": "fill", "h": 1520, "is_interactive": true, "title": "Step 10 · Discover (Business Viewer)", "w": 1440, "x": 6080, "y": 5820 },
+    "GlossaryPage.dc.html": { "expand": "fill", "h": 1840, "is_interactive": true, "title": "Glossary page (new)", "w": 1440, "x": 0, "y": 8520 },
+    "AuditLog.dc.html": { "expand": "fill", "h": 1480, "is_interactive": true, "title": "Audit log (new)", "w": 1440, "x": 1520, "y": 8520 }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T10:01:16.600Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "rowFoundations",
+    "rowFlowA",
+    "rowFlowB",
+    "rowSupport"
+  ],
+  "notes": {
+    "rowFoundations": { "kind": "title1", "maxW": 4480, "text": "Foundations · read first", "w": 240, "x": 0, "y": -300 },
+    "rowFlowA": { "kind": "title1", "maxW": 7520, "text": "Steps 1–5 · register, promote, resolve, enrich", "w": 240, "x": 0, "y": 2920 },
+    "rowFlowB": { "kind": "title1", "maxW": 7520, "text": "Steps 6–10 · glossary, review, publish, discover", "w": 240, "x": 0, "y": 5520 },
+    "rowSupport": { "kind": "title1", "maxW": 2960, "text": "Supporting screens", "w": 240, "x": 0, "y": 8220 }
+  },
+  "order": [
+    "Artboard-vjp0.dc.html",
+    "StatusModel.dc.html",
+    "Assumptions.dc.html",
+    "Sources.dc.html",
+    "Catalog.dc.html",
+    "Governance.dc.html",
+    "Resolve.dc.html",
+    "AssetDrawer.dc.html",
+    "GlossaryLink.dc.html",
+    "Inbox.dc.html",
+    "Review.dc.html",
+    "PublishSync.dc.html",
+    "Discover.dc.html",
+    "GlossaryPage.dc.html",
+    "AuditLog.dc.html"
+  ],
+  "pages": [],
+  "title": "Design"
+}

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 7: Inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#EEF1F6;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#0F172A}
+a{color:#4F46E5}a:hover{color:#3730A3}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.wf-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.wf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wf-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid #CBD2DE;background:#fff;color:#334155;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.wf-link:hover{color:#0F172A;border-color:#94A3B8}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid #CBD2DE;background:#fff;color:#334155;white-space:nowrap}
+.tag-new{background:#0F1B3D;border-color:#0F1B3D;color:#fff}
+.wf-h1{margin:0;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#0F172A}
+.wf-p{margin:0;max-width:900px;font-size:16px;line-height:24px;color:#334155}
+.pin{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px;border-radius:50%;background:#DB2777;color:#fff;font-size:11px;font-weight:700;line-height:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #E2E6EE;border-radius:10px;padding:12px 14px;font-size:13px;line-height:19px;color:#334155}
+.app{display:flex;flex-wrap:wrap;background:#F6F7FB;border:1px solid #CBD2DE;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,27,61,.10)}
+.side{flex:1 1 224px;background:#0F1B3D;color:#C7D0E6;display:flex;flex-direction:column;gap:18px;padding:18px 12px;box-sizing:border-box}
+.main{flex:999 1 720px;min-width:0;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.mark{width:30px;height:30px;border-radius:8px;background:#4F46E5;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.wsb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:#1A2850;border:1px solid #2A3A6E;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{padding:0 10px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8C9AC0}
+.ni{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;color:#C7D0E6;font-size:13px;font-weight:500;text-decoration:none}
+a.ni:hover{background:#1A2850;color:#fff}
+.ni-on{background:#4F46E5;color:#fff;font-weight:600}
+a.ni-on:hover{background:#4F46E5;color:#fff}
+.nb{margin-left:auto;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#2A3A6E;color:#E2E8F8}
+.ni-on .nb{background:rgba(255,255,255,.24);color:#fff}
+.who{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;background:#1A2850;border:1px solid #2A3A6E}
+.topb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid #E2E6EE}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#5B6478}
+.crumb a{color:#5B6478;text-decoration:none}
+.crumb a:hover{color:#0F172A;text-decoration:underline}
+.crumb b{color:#0F172A;font-weight:600}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid #E2E6EE;border-radius:8px;background:#F6F7FB;color:#5B6478;font-size:13px;box-sizing:border-box}
+.search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font:13px Inter,system-ui,sans-serif;color:#0F172A}
+.av{width:32px;height:32px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.body{padding:24px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.h1{margin:0;font-size:22px;line-height:30px;font-weight:700;color:#0F172A}
+.sub{margin:0;font-size:13px;line-height:19px;color:#5B6478}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6478}
+.small{margin:0;font-size:12px;line-height:17px;color:#5B6478}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid #E2E8F0;background:#F1F5F9;color:#334155;white-space:nowrap}
+.c-ok{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.c-warn{background:#FFFBEB;border-color:#FCD34D;color:#92400E}
+.c-err{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.c-info{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.c-brand{background:#EEF0FE;border-color:#C7D2FE;color:#3730A3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;font:600 13px/1 Inter,system-ui,sans-serif;border:1px solid #CBD2DE;background:#fff;color:#0F172A;text-decoration:none;cursor:pointer;white-space:nowrap}
+a.btn:hover{color:#0F172A;border-color:#94A3B8;background:#F8FAFC}
+.b-pri{background:#4F46E5;border-color:#4F46E5;color:#fff}
+a.b-pri:hover{background:#4338CA;border-color:#4338CA;color:#fff}
+.b-sm{height:30px;padding:0 10px;font-size:12px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:18px;background:#fff;border:1px solid #E2E6EE;border-radius:12px}
+.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5B6478;padding:10px 12px;border-bottom:1px solid #E2E6EE;background:#F8FAFC;white-space:nowrap}
+.t td{padding:13px 12px;border-bottom:1px solid #EEF1F6;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:none}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #CBD2DE;background:#fff;font:600 12px/1 Inter,system-ui,sans-serif;color:#334155;cursor:pointer}
+.fchip-on{background:#EEF0FE;border-color:#4F46E5;color:#3730A3}
+.ban{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 16px;border-radius:12px;border:1px solid #E2E6EE;background:#fff}
+.ban-info{background:#EFF6FF;border-color:#BFDBFE}
+.ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic-info{background:#DBEAFE;color:#1D4ED8}
+.ic-brand{background:#E0E7FF;color:#4F46E5}
+.stat{display:flex;flex-direction:column;gap:4px;padding:14px 16px}
+.sv{font-size:24px;line-height:30px;font-weight:800;color:#0F172A}
+</style>
+</helmet>
+<div style="box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 24px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px">
+    <div class="wf-bar">
+      <div class="wf-row"><a class="wf-link" href="Artboard-vjp0.dc.html">Flow map</a><span class="tag">Step 7 of 10 · Data Owner</span><span class="tag tag-new">New screen</span></div>
+      <div class="wf-row"><a class="wf-link" href="GlossaryLink.dc.html">← Step 6 · Glossary</a><a class="wf-link" href="Review.dc.html">Step 8 · Review →</a></div>
+    </div>
+    <h1 class="wf-h1">Inbox: what's waiting for me</h1>
+    <p class="wf-p">The Data Owner's home. Sarah Chen submitted M22_LOAN_TRANSACTION, so it now waits here with the owner's other requests. Each row opens the same asset workspace, at stage 5 Review.</p>
+  </header>
+
+  <div class="notes">
+    <div class="note"><span class="pin">1</span><span><b>One queue for every request type:</b> certifications, metadata updates, golden records and, for term stewards, glossary terms.</span></div>
+    <div class="note"><span class="pin">2</span><span><b>SLA in colour:</b> red overdue, amber due soon, blue on track. 2 working days, as proposed <span class="chip" style="height: 20px; font-size: 11px">Assumption</span></span></div>
+    <div class="note"><span class="pin">3</span><span><b>Each row shows the request's stage</b> and one action that opens the workspace at Review.</span></div>
+    <div class="note"><span class="pin">4</span><span><b>"Why is this here?"</b> names the routing rule, so a wrong route is easy to spot.</span></div>
+  </div>
+
+  <div class="app">
+    <aside class="side" aria-label="Main navigation">
+      <div class="brand"><div class="mark"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg></div><div><div style="color: #fff; font-weight: 700; font-size: 14px">Data Catalog</div><div style="font-size: 11px; color: #8C9AC0">Governance</div></div></div>
+      <button class="wsb">Procurement <span aria-hidden="true">▾</span></button>
+      <nav style="display: flex; flex-direction: column; gap: 14px" aria-label="Sections">
+        <div class="grp"><span class="gl">My work</span>
+          <a class="ni ni-on" href="Inbox.dc.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg>Inbox<span class="nb">3</span></a>
+        </div>
+        <div class="grp"><span class="gl">Govern</span>
+          <a class="ni" href="Governance.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg>Data Products<span class="nb">14</span></a>
+          <a class="ni" href="AuditLog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>Audit log</a>
+        </div>
+        <div class="grp"><span class="gl">Explore</span>
+          <a class="ni" href="Discover.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Discover</a>
+          <a class="ni" href="Catalog.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Catalog<span class="nb">142</span></a>
+          <a class="ni" href="GlossaryPage.dc.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Glossary</a>
+        </div>
+      </nav>
+      <div class="who">
+        <div style="display: flex; align-items: center; gap: 8px"><div class="av">AP</div><div><div style="color: #fff; font-size: 13px; font-weight: 600">Arjun Patel</div><div style="font-size: 11px; color: #8C9AC0">Viewing as Data Owner</div></div></div>
+        <button class="wsb" style="height: 32px; font-size: 12px">Switch role (prototype) <span aria-hidden="true">▾</span></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topb">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="#">My work</a><span aria-hidden="true">›</span><b>Inbox</b></nav>
+        <div style="flex: 1"></div>
+        <label class="search" style="flex: 0 1 320px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search everything" placeholder="Search assets, terms, people"></label>
+      </div>
+
+      <div class="body">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 class="h1">Inbox</h2>
+          <p class="sub">Requests waiting for your decision, nearest deadline first</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px">
+          <div class="card stat"><span class="lbl">Waiting for you</span><span class="sv">3</span></div>
+          <div class="card stat" style="border-color: #FECACA; background: #FFFAFA"><span class="lbl">Overdue</span><span class="sv" style="color: #B91C1C">1</span></div>
+          <div class="card stat"><span class="lbl">Sent back by you</span><span class="sv">1</span></div>
+          <div class="card stat"><span class="lbl">Decided this month</span><span class="sv">14</span></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <button class="fchip fchip-on" aria-pressed="true">Waiting for me 3</button>
+          <button class="fchip">Sent back 1</button>
+          <button class="fchip">Decided</button>
+          <button class="fchip">All</button>
+          <span class="pin">1</span>
+        </div>
+
+        <div style="overflow-x: auto">
+          <table class="t" style="min-width: 960px">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 30%">Request</th>
+                <th scope="col" style="width: 15%">Type</th>
+                <th scope="col" style="width: 12%"><span style="display: inline-flex; gap: 6px; align-items: center">Stage <span class="pin">3</span></span></th>
+                <th scope="col" style="width: 12%">From</th>
+                <th scope="col" style="width: 11%">Submitted</th>
+                <th scope="col" style="width: 12%"><span style="display: inline-flex; gap: 6px; align-items: center">SLA <span class="pin">2</span></span></th>
+                <th scope="col" style="width: 8%"><br></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 3px"><b>Golden record for <span class="mono" style="font-size: 12px">CUSTOMER_360</span></b><span class="small">2 sources merged · 4 values chosen</span></div></td>
+                <td><span class="chip">Conflict resolution</span></td>
+                <td><span class="chip c-info">5 · Review</span></td>
+                <td>Sarah Chen</td>
+                <td>Dec 9</td>
+                <td><span class="chip c-err">Overdue 1 day</span></td>
+                <td style="text-align: right"><button class="btn b-sm">Review</button></td>
+              </tr>
+              <tr>
+                <td><div style="display: flex; flex-direction: column; gap: 3px"><b>Update <span class="mono" style="font-size: 12px">PAYMENTS_FACT</span> to v3</b><span class="small">3 fields changed · v2 stays live</span></div></td>
+                <td><span class="chip">Metadata update</span></td>
+                <td><span class="chip c-info">5 · Review</span></td>
+                <td>Marcus Lee</td>
+                <td>Dec 13</td>
+                <td><span class="chip c-warn">Due in 1 day</span></td>
+                <td style="text-align: right"><button class="btn b-sm">Review</button></td>
+              </tr>
+              <tr style="background: #F8F9FF">
+                <td><div style="display: flex; flex-direction: column; gap: 3px"><b>Certify <span class="mono" style="font-size: 12px">M22_LOAN_TRANSACTION</span> v1</b><span class="small">First version · 9 of 9 fields · 5 conflicts resolved</span></div></td>
+                <td><span class="chip c-brand">Certification</span></td>
+                <td><span class="chip c-info">5 · Review</span></td>
+                <td>Sarah Chen</td>
+                <td>Today 10:42</td>
+                <td><span class="chip c-info">Due in 2 days</span></td>
+                <td style="text-align: right"><a class="btn b-sm b-pri" href="Review.dc.html">Review →</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ban ban-info">
+          <div class="ic ic-info"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg></div>
+          <span style="flex: 1 1 520px; font-size: 13px; line-height: 19px; color: #1E3A8A"><b>Why is this here?</b> You're the Data Owner of these assets. Certifications, metadata updates and golden records for Finance assets go to the asset's owner. Glossary terms go to the term's steward.</span>
+          <span class="pin">4</span>
+          <button class="btn b-sm">See approval routes</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="lbl">Empty state</span>
+          <div class="card" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px; text-align: center; border-style: dashed">
+            <div class="ic ic-brand"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+            <b style="font-size: 15px">Nothing waiting for you</b>
+            <span class="sub">New requests for assets you own will appear here.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
